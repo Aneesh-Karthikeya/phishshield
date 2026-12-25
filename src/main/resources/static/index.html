@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main">
+        <div class="page-head page-head__row">
+            <div>
+                <h1 id="greeting">Dashboard</h1>
+                <p>Your scans, results and progress at a glance.</p>
+            </div>
+            <div class="quick-actions">
+                <a class="btn" href="/check-link.html">Check a link</a>
+                <a class="btn btn--secondary" href="/check-email.html">Check an email</a>
+            </div>
+        </div>
+
+        <div id="content"><p class="muted">Loading your statistics...</p></div>
+    </main>
+</div>
+<script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

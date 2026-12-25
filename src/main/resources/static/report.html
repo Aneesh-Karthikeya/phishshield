@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scan report - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head page-head__row">
+            <div>
+                <h1 id="title">Scan report</h1>
+                <p id="meta"></p>
+            </div>
+            <div class="btn-row no-print" id="actions" hidden>
+                <button type="button" class="btn btn--secondary" id="print">Print or save as PDF</button>
+                <a class="btn btn--secondary" id="download" href="#">Download .txt</a>
+                <button type="button" class="btn btn--danger" id="delete">Delete</button>
+            </div>
+        </div>
+        <div id="message"></div>
+        <div class="stack" id="report"></div>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/report.js"></script>
+</body>
+</html>

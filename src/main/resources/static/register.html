@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth">
+    <aside class="auth__aside">
+        <a class="brand" href="/login.html">
+            <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="#4fc3c7"/>
+                <path d="M17.6 8.5v9.2a3.6 3.6 0 1 1-7.2 0v-1.4" fill="none" stroke="#0f2537" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M10.4 16.3l-1.9 1.9" stroke="#0f2537" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand__name">PhishShield</span>
+        </a>
+        <div class="auth__pitch">
+            <h1>Learn the tricks scammers rely on.</h1>
+            <p>Your account keeps a private history of everything you check, weekly statistics,
+                and your awareness quiz scores.</p>
+        </div>
+        <div class="auth__sample" aria-hidden="true">
+            <div>From: "Netflix Billing" &lt;billing@<span class="bad">netflix-account-update.com</span>&gt;</div>
+            <div>+25 &nbsp;sender name does not match the address</div>
+            <div>+10 &nbsp;generic greeting: "Dear Customer"</div>
+        </div>
+    </aside>
+
+    <main class="auth__main">
+        <form class="auth__form" id="register-form" novalidate>
+            <h2>Create an account</h2>
+            <p>It takes less than a minute.</p>
+            <div class="field">
+                <label for="fullName">Full name</label>
+                <input type="text" id="fullName" autocomplete="name" maxlength="80" required autofocus>
+            </div>
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocomplete="username" maxlength="30" required>
+                <p class="hint">3 to 30 characters: letters, numbers, dots and underscores.</p>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="new-password" minlength="6" maxlength="72" required>
+                <p class="hint">At least 6 characters.</p>
+            </div>
+            <div class="field">
+                <label for="confirm">Confirm password</label>
+                <input type="password" id="confirm" autocomplete="new-password" required>
+            </div>
+            <div id="message"></div>
+            <button type="submit" class="btn" id="submit">Create account</button>
+            <p class="auth__switch">Already have an account? <a href="/login.html">Log in</a></p>
+        </form>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script>
+    document.getElementById("register-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = document.getElementById("message");
+        const button = document.getElementById("submit");
+        message.innerHTML = "";
+        const fullName = document.getElementById("fullName").value.trim();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm").value;
+
+        if (!fullName || !username || !password) {
+            PS.showError(message, "Please fill in every field.");
+            return;
+        }
+        if (!/^[A-Za-z0-9_.]{3,30}$/.test(username)) {
+            PS.showError(message, "Username must be 3 to 30 characters: letters, numbers, dots and underscores.");
+            return;
+        }
+        if (password.length < 6) {
+            PS.showError(message, "Password must be at least 6 characters long.");
+            return;
+        }
+        if (password !== confirm) {
+            PS.showError(message, "The two passwords do not match.");
+            return;
+        }
+        PS.setBusy(button, true, "Creating account...");
+        try {
+            await PS.api("/api/auth/register", { method: "POST", body: { fullName, username, password } });
+            window.location.href = "/index.html";
+        } catch (e) {
+            PS.showError(message, e.message);
+            PS.setBusy(button, false);
+        }
+    });
+</script>
+</body>
+</html>

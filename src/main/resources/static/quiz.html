@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Awareness quiz - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <h1>Awareness quiz</h1>
+            <p>Ten real-world style messages: emails, SMS and websites. Decide whether each one is phishing or
+                genuine, then see the clues you could have used.</p>
+        </div>
+
+        <div id="message"></div>
+
+        <section class="grid-3-1" id="start" style="margin-top:0">
+            <div class="panel">
+                <h2>How it works</h2>
+                <ul class="tips" style="margin-top:12px">
+                    <li>Read the sender, the address and the message carefully.</li>
+                    <li>Choose <strong>Phishing</strong> or <strong>Genuine</strong> for each one.</li>
+                    <li>Submit to see your score and an explanation for every message.</li>
+                </ul>
+                <button type="button" class="btn" id="start-button" style="margin-top:18px">Start quiz</button>
+            </div>
+            <div class="panel">
+                <h2>Your attempts</h2>
+                <div id="attempts" style="margin-top:12px"><p class="muted">Loading...</p></div>
+            </div>
+        </section>
+
+        <form id="quiz-form" hidden novalidate>
+            <ol class="quiz-list" id="questions"></ol>
+            <div class="quiz-bar">
+                <span id="progress" class="muted">0 of 10 answered</span>
+                <button type="submit" class="btn" id="submit" disabled>Submit answers</button>
+            </div>
+        </form>
+
+        <div id="results" hidden></div>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/quiz.js"></script>
+</body>
+</html>

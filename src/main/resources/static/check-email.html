@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check an email - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <h1>Check an email</h1>
+            <p>Paste a suspicious email or text message. PhishShield checks the sender, the wording, every link
+                and any attachments it mentions.</p>
+        </div>
+
+        <section class="panel">
+            <form id="email-form" novalidate>
+                <div class="field-row">
+                    <div>
+                        <label for="sender">From <span class="optional">(optional)</span></label>
+                        <input type="text" id="sender" class="input-mono" maxlength="320" spellcheck="false"
+                               placeholder='"Support Team" <help@example.com>'>
+                    </div>
+                    <div>
+                        <label for="replyTo">Reply-To <span class="optional">(optional)</span></label>
+                        <input type="text" id="replyTo" class="input-mono" maxlength="320" spellcheck="false"
+                               placeholder="reply@example.com">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="subject">Subject <span class="optional">(optional)</span></label>
+                    <input type="text" id="subject" maxlength="500">
+                </div>
+                <div class="field">
+                    <label for="body">Message</label>
+                    <textarea id="body" maxlength="20000" rows="10"
+                              placeholder="Paste the message here. You can also paste a full email including its From: and Subject: lines."></textarea>
+                    <p class="hint"><span id="count">0</span> / 20,000 characters. HTML emails are supported.</p>
+                </div>
+                <div class="btn-row" style="margin-top:18px">
+                    <button type="submit" class="btn" id="submit">Analyse email</button>
+                    <button type="button" class="btn btn--secondary" id="clear">Clear</button>
+                </div>
+                <div class="examples">
+                    <span>Try an example:</span>
+                    <button type="button" class="chip" data-example="netflix">Fake billing email</button>
+                    <button type="button" class="chip" data-example="paypal">Spoofed PayPal (HTML)</button>
+                    <button type="button" class="chip" data-example="sms">Bank KYC SMS</button>
+                    <button type="button" class="chip" data-example="google">Genuine security alert</button>
+                </div>
+            </form>
+            <div id="message"></div>
+        </section>
+
+        <div class="result stack" id="result"></div>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/check-email.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check a link - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <h1>Check a link</h1>
+            <p>Paste a link or upload a photo of a QR code. PhishShield reads the address as text and explains
+                every warning sign - it never opens the link.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Input type">
+            <button type="button" role="tab" id="tab-url" aria-selected="true" aria-controls="panel-url">Paste a link</button>
+            <button type="button" role="tab" id="tab-qr" aria-selected="false" aria-controls="panel-qr">Upload a QR code</button>
+        </div>
+
+        <section class="panel" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+            <form id="url-form" novalidate>
+                <label for="url">Link to check</label>
+                <div class="inline-form">
+                    <input type="text" id="url" class="input-mono" maxlength="2048" autocomplete="off" spellcheck="false"
+                           placeholder="https://example.com/login">
+                    <button type="submit" class="btn" id="url-submit">Check link</button>
+                </div>
+                <div class="examples">
+                    <span>Try an example:</span>
+                    <button type="button" class="chip" data-url="http://paypa1-security-login.example.com">Look-alike PayPal</button>
+                    <button type="button" class="chip" data-url="http://192.168.10.25/secure/login.php">IP address login</button>
+                    <button type="button" class="chip" data-url="https://google.com@evil-site.ru/login">'@' trick</button>
+                    <button type="button" class="chip" data-url="https://bit.ly/3xYz12">Short link</button>
+                    <button type="button" class="chip" data-url="https://www.google.com">Google</button>
+                </div>
+            </form>
+            <div id="url-message"></div>
+        </section>
+
+        <section class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+            <form id="qr-form" novalidate>
+                <label class="dropzone" id="dropzone" for="qr-file">
+                    <input type="file" id="qr-file" accept="image/png,image/jpeg,image/gif,image/bmp">
+                    <strong>Choose a QR code image</strong> or drag it here<br>
+                    <span class="muted small">PNG, JPG, GIF or BMP, up to 5 MB. Payment (UPI) QR codes are checked too.</span>
+                </label>
+                <div class="qr-preview" id="qr-preview" hidden>
+                    <img id="qr-image" alt="Selected QR code">
+                    <div>
+                        <div id="qr-name" class="mono small"></div>
+                        <button type="submit" class="btn" id="qr-submit" style="margin-top:8px">Scan QR code</button>
+                    </div>
+                </div>
+            </form>
+            <div id="qr-message"></div>
+        </section>
+
+        <div class="result stack" id="result"></div>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/check-link.js"></script>
+</body>
+</html>

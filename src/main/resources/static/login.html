@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth">
+    <aside class="auth__aside">
+        <a class="brand" href="/login.html">
+            <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="#4fc3c7"/>
+                <path d="M17.6 8.5v9.2a3.6 3.6 0 1 1-7.2 0v-1.4" fill="none" stroke="#0f2537" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M10.4 16.3l-1.9 1.9" stroke="#0f2537" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand__name">PhishShield</span>
+        </a>
+        <div class="auth__pitch">
+            <h1>Check a link before it checks you.</h1>
+            <p>Paste a suspicious link, email or QR code. PhishShield explains every warning sign it finds,
+                point by point, and teaches you to spot the next one yourself.</p>
+        </div>
+        <div class="auth__sample" aria-hidden="true">
+            <div>http://<span class="bad">paypa1</span>-security-login.example.com</div>
+            <div>+40 &nbsp;"paypa1" swaps characters to look like "paypal"</div>
+            <div>+15 &nbsp;insecure http connection</div>
+            <div>+12 &nbsp;phishing-style keywords: login, security</div>
+        </div>
+    </aside>
+
+    <main class="auth__main">
+        <form class="auth__form" id="login-form" novalidate>
+            <h2>Log in</h2>
+            <p>Welcome back. Enter your account details.</p>
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <div id="message"></div>
+            <button type="submit" class="btn" id="submit">Log in</button>
+            <p class="auth__switch">New to PhishShield? <a href="/register.html">Create an account</a></p>
+        </form>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script>
+    (async () => {
+        // Already logged in? Go straight to the dashboard.
+        try {
+            const r = await fetch("/api/auth/me", { credentials: "same-origin" });
+            if (r.ok) { window.location.href = "/index.html"; return; }
+        } catch (e) { /* server not reachable - the form will show the error */ }
+    })();
+
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = document.getElementById("message");
+        const button = document.getElementById("submit");
+        message.innerHTML = "";
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+        if (!username || !password) {
+            PS.showError(message, "Please enter your username and password.");
+            return;
+        }
+        PS.setBusy(button, true, "Logging in...");
+        try {
+            await PS.api("/api/auth/login", { method: "POST", body: { username, password } });
+            window.location.href = "/index.html";
+        } catch (e) {
+            PS.showError(message, e.message);
+            PS.setBusy(button, false);
+        }
+    });
+</script>
+</body>
+</html>

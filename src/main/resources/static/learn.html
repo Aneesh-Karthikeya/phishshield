@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spot the signs - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main learn">
+        <div class="page-head">
+            <h1>Spot the signs</h1>
+            <p>The same handful of tricks appear in almost every phishing attack. Learn them once and you will
+                recognise them everywhere.</p>
+        </div>
+
+        <section class="panel">
+            <h2>Read the domain from right to left</h2>
+            <p>The real website is the part just before the first single slash. Everything in front of it can be
+                chosen freely by the attacker.</p>
+            <div class="compare">
+                <div class="good">https://www.paypal.com/signin<br>real site: paypal.com</div>
+                <div class="bad">http://paypal.com.secure-login.xyz/signin<br>real site: secure-login.xyz</div>
+                <div class="good">https://accounts.google.com</div>
+                <div class="bad">https://google.com@evil-site.ru/login<br>browser ignores everything before @</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Look-alike characters</h2>
+            <ul>
+                <li>Digits that look like letters: <code>paypa1</code> (1 for l), <code>amaz0n</code> (0 for o).</li>
+                <li>Letter pairs that look like one letter: <code>rnicrosoft</code> (rn for m), <code>vvhatsapp</code> (vv for w).</li>
+                <li>Foreign letters that look identical, shown in the address bar as <code>xn--</code> addresses.</li>
+                <li>One letter added or missing: <code>gooogle</code>, <code>netflx</code>.</li>
+            </ul>
+        </section>
+
+        <div class="grid-2">
+            <section class="panel">
+                <h2>Red flags in emails and SMS</h2>
+                <ul>
+                    <li>Pressure: "within 24 hours", "account will be blocked today".</li>
+                    <li>Requests for passwords, OTPs, UPI PIN, card or Aadhaar/PAN details.</li>
+                    <li>Generic greetings like "Dear Customer".</li>
+                    <li>A display name that does not match the email address.</li>
+                    <li>Prizes, refunds or jobs you never applied for.</li>
+                    <li>Attachments you did not expect, especially .zip, .html or .apk files.</li>
+                </ul>
+            </section>
+            <section class="panel">
+                <h2>QR code and UPI scams</h2>
+                <ul>
+                    <li>Scanning a QR code or entering your UPI PIN only ever sends money.</li>
+                    <li>You never need a PIN or a QR code to receive a refund or payment.</li>
+                    <li>Check the payee name in your UPI app before you approve.</li>
+                    <li>Be wary of QR stickers placed over a shop's original code.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>If you already clicked</h2>
+            <ul>
+                <li>Change the password of the affected account and any account that uses the same password.</li>
+                <li>Turn on two-factor authentication.</li>
+                <li>If you shared bank or card details, call your bank immediately to block the card or account.</li>
+                <li>In India, report cyber fraud at <strong>cybercrime.gov.in</strong> or call the helpline <strong>1930</strong>.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:18px">
+                <a class="btn" href="/quiz.html">Test yourself in the quiz</a>
+                <a class="btn btn--secondary" href="/check-link.html">Check a link</a>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script>PS.init("learn");</script>
+</body>
+</html>

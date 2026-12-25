@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scan history - PhishShield</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <h1>Scan history</h1>
+            <p>Every link, email and QR code you have checked. Open a report to see the full explanation.</p>
+        </div>
+
+        <section class="panel">
+            <div class="filters">
+                <input type="search" id="search" placeholder="Search what was checked" aria-label="Search scans">
+                <select id="type" aria-label="Filter by type">
+                    <option value="">All types</option>
+                    <option value="URL">Links</option>
+                    <option value="EMAIL">Emails</option>
+                    <option value="QR">QR codes</option>
+                </select>
+                <select id="level" aria-label="Filter by result">
+                    <option value="">All results</option>
+                    <option value="SAFE">Safe</option>
+                    <option value="SUSPICIOUS">Suspicious</option>
+                    <option value="HIGH_RISK">High risk</option>
+                </select>
+            </div>
+            <div id="message"></div>
+            <div id="table"><p class="muted">Loading...</p></div>
+        </section>
+    </main>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/history.js"></script>
+</body>
+</html>
